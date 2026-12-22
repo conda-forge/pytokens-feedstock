@@ -29,7 +29,9 @@ requirements:
     - python
     - pip
     - setuptools
-    - mypy
+    # In a cross build, host packages overwrite build ones: two mypy versions would mix.
+    - if: build_platform == target_platform
+      then: mypy
   run:
     - python
 
